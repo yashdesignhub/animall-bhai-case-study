@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Animall Bhai — Senior Product Design Case Study</title>
+  <meta name="description" content="How might we increase Animall Bhai's repeat consultation rate from 5% to 50% among quarterly subscribers? Interactive visual-first prototype, case study, and live Figma file." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #0B1210;
+      color: #F3F4F6;
+    }
+    .surface-card {
+      background-color: #131D19;
+      border: 1px solid #24332D;
+    }
+    .surface-subtle {
+      background-color: #0E1613;
+      border: 1px solid #1F2D27;
+    }
+    .device-shell {
+      width: 360px;
+      min-width: 320px;
+      max-width: 100%;
+      border-radius: 40px;
+      border: 9px solid #18181b;
+      background: #F6F5F0;
+      color: #111827;
+      box-shadow: 0 28px 60px -16px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255,255,255,0.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      font-feature-settings: "tnum" on, "lnum" on;
+    }
+    .pressable {
+      transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.15s ease;
+    }
+    .pressable:active {
+      transform: scale(0.975);
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(1.25); }
+    }
+    .live-dot {
+      animation: pulseDot 1.8s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="antialiased p-4 sm:p-6 lg:p-8">
+  <div class="max-w-7xl mx-auto space-y-6">
+
+    <!-- Top Case Study Navigation Header -->
+    <header class="surface-card rounded-2xl p-4 sm:p-6 space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
+              Senior Product Design Case Study
+            </span>
+            <span class="text-xs text-slate-400">Animall Bhai • Quarterly Retention: 5% → 50%</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white">
+            Pashu Sehat &amp; Dudh Care Loop
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-400 max-w-3xl">
+            Visual-first, voice-assisted care architecture designed for low-literacy rural dairy farmers—bridging post-call discontinuity into a repeatable herd-care habit.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <a href="https://www.figma.com/design/5mx30wXR29MOycn0xZocdU/Untitled?node-id=4-5" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white text-slate-900 text-xs font-bold hover:bg-emerald-50 transition shadow-sm">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none">
+              <path d="M8.5 2h3.5v6.5H8.5a3.25 3.25 0 0 1 0-6.5Z" fill="#F24E1E"/>
+              <path d="M12 2h3.5a3.25 3.25 0 0 1 0 6.5H12V2Z" fill="#FF7262"/>
+              <path d="M12 8.5h3.5a3.25 3.25 0 1 1 0 6.5H12V8.5Z" fill="#1ABCFE"/>
+              <path d="M8.5 8.5H12V15H8.5a3.25 3.25 0 1 1 0-6.5Z" fill="#A259FF"/>
+              <path d="M8.5 15H12v3.25A3.25 3.25 0 1 1 8.5 15Z" fill="#0ACF83"/>
+            </svg>
+            Open Live Figma File ↗
+          </a>
+
+          <button id="btn-blur-test" onclick="toggleBlurTest()" class="px-3 py-2 rounded-xl border border-[#24332D] bg-[#0E1613] text-xs font-semibold text-slate-200 hover:border-emerald-500/50 transition">
+            Illiteracy Blur Test: <span id="blur-label">OFF</span>
+          </button>
+
+          <div class="inline-flex rounded-xl border border-[#24332D] bg-[#0E1613] p-1 text-xs">
+            <button id="btn-sub-interactive" onclick="setUiView('interactive')" class="px-2.5 py-1 rounded-lg font-semibold bg-emerald-600 text-white">Walkthrough</button>
+            <button id="btn-sub-gallery" onclick="setUiView('gallery')" class="px-2.5 py-1 rounded-lg font-semibold text-slate-400">All 5 Screens</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Assignment Deliverables Tabs -->
+      <nav class="flex items-center gap-2 overflow-x-auto pb-1 border-t border-[#24332D] pt-3.5 text-xs">
+        <button onclick="setSection('screens')" id="tab-screens" class="px-3.5 py-2 rounded-xl font-semibold whitespace-nowrap bg-emerald-600 text-white">
+          1. High-Fidelity UI Screens (5)
+        </button>
+        <button onclick="setSection('figma')" id="tab-figma" class="px-3.5 py-2 rounded-xl font-semibold whitespace-nowrap text-slate-300 bg-[#0E1613] border border-[#24332D]">
+          2. Live Figma Canvas
+        </button>
+        <button onclick="setSection('problem')" id="tab-problem" class="px-3.5 py-2 rounded-xl font-semibold whitespace-nowrap text-slate-300 bg-[#0E1613] border border-[#24332D]">
+          3. Problem &amp; Key Insights
+        </button>
+        <button onclick="setSection('solution')" id="tab-solution" class="px-3.5 py-2 rounded-xl font-semibold whitespace-nowrap text-slate-300 bg-[#0E1613] border border-[#24332D]">
+          4. Solution &amp; Ideation
+        </button>
+        <button onclick="setSection('flow')" id="tab-flow" class="px-3.5 py-2 rounded-xl font-semibold whitespace-nowrap text-slate-300 bg-[#0E1613] border border-[#24332D]">
+          5. User Flow &amp; Journey
+        </button>
+        <button onclick="setSection('impact')" id="tab-impact" class="px-3.5 py-2 rounded-xl font-semibold whitespace-nowrap text-slate-300 bg-[#0E1613] border border-[#24332D]">
+          6. Expected Impact (5% → 50%)
+        </button>
+      </nav>
+    </header>
+
+    <!-- SECTION 1: HIGH-FIDELITY UI SCREENS -->
+    <main id="sec-screens" class="space-y-6">
+      <div id="interactive-view" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <div class="surface-card rounded-2xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-semibold text-white">Core Product Screens</h2>
+              <span id="step-counter" class="text-xs text-slate-400 font-mono">1 / 5</span>
+            </div>
+            <div id="step-list" class="space-y-1.5"></div>
+          </div>
+
+          <div class="surface-card rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Design Craft &amp; Rationale</span>
+              <span id="metric-badge" class="text-xs px-2 py-0.5 rounded-md bg-[#0E1613] border border-[#24332D] font-medium text-slate-200"></span>
+            </div>
+            <h3 id="rationale-title" class="text-base font-bold text-white"></h3>
+            <p id="rationale-problem" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+            <ul id="rationale-bullets" class="text-xs text-slate-400 space-y-1.5 list-disc pl-4 pt-2 border-t border-[#24332D]"></ul>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col items-center justify-center surface-card rounded-2xl p-5 sm:p-8">
+          <div id="interactive-phone-mount"></div>
+          <div class="mt-5 flex items-center gap-3">
+            <button onclick="prevScreen()" class="px-4 py-2 rounded-xl border border-[#24332D] bg-[#0E1613] text-xs font-semibold text-slate-200 hover:border-slate-500">← Previous</button>
+            <button onclick="nextScreen()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-500">Next Screen →</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="gallery-view" class="hidden">
+        <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 justify-items-center"></div>
+      </div>
+    </main>
+
+    <!-- SECTION 2: LIVE FIGMA FILE -->
+    <section id="sec-figma" class="hidden space-y-4">
+      <div class="surface-card rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="space-y-1">
+          <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Figma Design Source</span>
+          <h2 class="text-lg font-bold text-white">Design System, Tokens &amp; All 5 Screens in Figma</h2>
+          <p class="text-xs sm:text-sm text-slate-400">
+            Inspect auto-layout frames, local color/spacing variables, Plus Jakarta Sans text styles, and reusable components directly in Figma.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a href="https://www.figma.com/design/5mx30wXR29MOycn0xZocdU/Untitled?node-id=3-33" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl border border-[#24332D] bg-[#0E1613] text-xs font-semibold text-slate-200 hover:border-emerald-500">
+            View Components (`3:33`) ↗
+          </a>
+          <a href="https://www.figma.com/design/5mx30wXR29MOycn0xZocdU/Untitled?node-id=4-5" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-500">
+            Open 5 Screens (`4:5`) ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="surface-card rounded-2xl overflow-hidden">
+        <iframe
+          class="w-full h-[680px] border-0 bg-[#18181b]"
+          src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2F5mx30wXR29MOycn0xZocdU%2FUntitled%3Fnode-id%3D4-5"
+          allowfullscreen
+          loading="lazy"
+          title="Animall Bhai Figma Design File"
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- SECTION 3: PROBLEM & INSIGHTS -->
+    <section id="sec-problem" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="md:col-span-2 surface-card rounded-2xl p-5 space-y-2">
+        <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Diagnostic Reframe</span>
+        <h2 class="text-lg font-bold text-white">Why 95% of Paying Quarterly Subscribers Never Make Call #2</h2>
+        <p class="text-sm text-slate-300 leading-relaxed">
+          Farmers in this funnel already paid ₹1, completed Call #1, and subscribed to a Quarterly Plan. Willingness-to-pay and initial trust are already proven. The drop-off happens because the product acts as a stateless emergency helpline rather than an ongoing herd-care and milk-income partner.
+        </p>
+      </div>
+      <div class="surface-card rounded-2xl p-5 space-y-2">
+        <div class="text-xs font-semibold text-amber-400">Insight 01 • Mental Model</div>
+        <h3 class="font-bold text-white">“Emergency ER” vs. Daily Yield Partner</h3>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          Farmers only call when a cow stops eating or spikes a fever. Once resolved, they wait for the next crisis—missing silent profit leaks like 21-day heat windows, post-fever milk drops (15–20%), and mineral deficits.
+        </p>
+      </div>
+      <div class="surface-card rounded-2xl p-5 space-y-2">
+        <div class="text-xs font-semibold text-amber-400">Insight 02 • Broken Care Loop</div>
+        <h3 class="font-bold text-white">The Post-Call Black Hole</h3>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          Call #1 ends with verbal English medicine names and 3-day instructions. Without a visual/voice takeaway or a Day-3 check-in, farmers forget doses at the medical shop and never experience a second step of care.
+        </p>
+      </div>
+      <div class="surface-card rounded-2xl p-5 space-y-2">
+        <div class="text-xs font-semibold text-amber-400">Insight 03 • Zero Memory</div>
+        <h3 class="font-bold text-white">Starting From Zero Every Time</h3>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          Local paravets know the farmer’s buffalo by name. Calling a helpline and repeating breed, pregnancy month, and past treatment feels tiring—pushing farmers back offline.
+        </p>
+      </div>
+      <div class="surface-card rounded-2xl p-5 space-y-2">
+        <div class="text-xs font-semibold text-amber-400">Insight 04 • Literacy &amp; Tech Fluency</div>
+        <h3 class="font-bold text-white">Text-Heavy UI Creates Anxiety</h3>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          Illiterate and semi-literate rural users rely on visual recognition (faces, animal photos, sun/moon timing) and WhatsApp voice notes. Dense text menus hide non-emergency value and prevent self-initiated calls.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 4: SOLUTION & IDEATION -->
+    <section id="sec-solution" class="hidden space-y-4">
+      <div class="surface-card rounded-2xl p-5 space-y-2">
+        <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Hypothesis &amp; Architecture</span>
+        <h2 class="text-lg font-bold text-white">The “Pashu Sehat &amp; Dudh Care Loop”</h2>
+        <p class="text-sm text-slate-300 leading-relaxed">
+          If we turn every initial consultation into a visual + voice Care Card (Pashu Parchi), capture a zero-typing Animal Profile, and pair the farmer with their previous doctor across recovery and milk-yield milestones, repeat consultations will shift from crisis-driven (5%) to routine-driven (50%).
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="surface-card rounded-2xl p-5 space-y-2">
+          <div class="text-xs font-semibold text-emerald-400">Pillar 1 • Acute Loop</div>
+          <h3 class="font-bold text-white">Visual Pashu Parchi + Day-3 Check</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Post-call quick tags generate a Sun/Moon visual dosage card + 42s Hindi voice summary. At 48–72 hrs, a 3-state visual check-in routes unresolved cases to the same vet and recovered cases to a 2-min Milk Restoration call.
+          </p>
+        </div>
+        <div class="surface-card rounded-2xl p-5 space-y-2">
+          <div class="text-xs font-semibold text-emerald-400">Pillar 2 • Herd Memory</div>
+          <h3 class="font-bold text-white">15-Sec Animal Card &amp; Calendar</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Photo-anchored cards store stage and daily milk litres—unlocking stage-matched triggers (Day-15 Fat% boost, Day-21 Heat watch, Month-7 Calving prep) tied directly to dairy income.
+          </p>
+        </div>
+        <div class="surface-card rounded-2xl p-5 space-y-2">
+          <div class="text-xs font-semibold text-emerald-400">Pillar 3 • Continuity</div>
+          <h3 class="font-bold text-white">“Your Doctor” + Photo/Voice Pre-Call</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Surfaces the familiar vet by portrait, normalizes non-illness calls via 4 illustrated tiles, and lets farmers send a 10s voice note or photo instead of typing or repeating history.
+          </p>
+        </div>
+      </div>
+
+      <div class="surface-card rounded-2xl p-5 space-y-3">
+        <h3 class="text-sm font-bold text-white">Ideation Trade-off Matrix (Beyond Notifications)</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[#24332D] text-slate-400">
+                <th class="py-2 pr-4">Concept Explored</th>
+                <th class="py-2 pr-4">Repeat Impact</th>
+                <th class="py-2 pr-4">Low-Literacy Fit</th>
+                <th class="py-2">Decision &amp; Reasoning</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#24332D] text-slate-200">
+              <tr>
+                <td class="py-2.5 pr-4 font-semibold">Generic Push Reminders</td>
+                <td class="py-2.5 pr-4">Low</td>
+                <td class="py-2.5 pr-4">Low</td>
+                <td class="py-2.5 text-slate-400">Ignored; feels like spam without context or audio.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-4 font-semibold">Text Symptom Intake Forms</td>
+                <td class="py-2.5 pr-4">Medium</td>
+                <td class="py-2.5 pr-4">Very Low</td>
+                <td class="py-2.5 text-slate-400">Drop-off spike for non-reading users; replaced by Photo + Voice.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-4 font-semibold text-emerald-400">Pashu Parchi + Day-3 Recovery Arc</td>
+                <td class="py-2.5 pr-4 font-semibold">High</td>
+                <td class="py-2.5 pr-4 font-semibold">High</td>
+                <td class="py-2.5">Selected — bridges acute Call #1 directly into Call #2.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-4 font-semibold text-emerald-400">Herd Card + Yield/Heat Milestones</td>
+                <td class="py-2.5 pr-4 font-semibold">Very High</td>
+                <td class="py-2.5 pr-4 font-semibold">High</td>
+                <td class="py-2.5">Selected — anchors ongoing 21/30-day dairy income habits.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: USER FLOW & JOURNEY -->
+    <section id="sec-flow" class="hidden space-y-4">
+      <div class="surface-card rounded-2xl p-5 space-y-4">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">90-Day Care Journey</span>
+          <h2 class="text-lg font-bold text-white">End-to-End Closed-Loop Flow</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl surface-subtle space-y-1.5">
+            <div class="font-bold text-emerald-400">Step 1 • Day 0</div>
+            <div class="font-semibold text-white">Call #1 + Plan Active</div>
+            <p class="text-slate-400">Vet tags 2–3 visual medicines + records 40s Hindi voice note.</p>
+          </div>
+          <div class="p-3.5 rounded-xl surface-subtle space-y-1.5">
+            <div class="font-bold text-emerald-400">Step 2 • Day 0</div>
+            <div class="font-semibold text-white">Pashu Parchi + Cow Card</div>
+            <p class="text-slate-400">Farmer saves visual Rx (for chemist) &amp; confirms cow photo + stage.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#0E1613] border border-amber-500/40 space-y-1.5">
+            <div class="font-bold text-amber-400">Step 3 • Day 3</div>
+            <div class="font-semibold text-white">3-State Recovery Check</div>
+            <p class="text-slate-400">Same/Worse → Free Vet Call #2. Better → Milk Yield Recovery Call #2.</p>
+          </div>
+          <div class="p-3.5 rounded-xl surface-subtle space-y-1.5">
+            <div class="font-bold text-emerald-400">Step 4 • Day 15–60</div>
+            <div class="font-semibold text-white">Herd Lifecycle Triggers</div>
+            <p class="text-slate-400">21-day Heat Watch, Fat% Ration Check, &amp; Pregnancy milestones.</p>
+          </div>
+          <div class="p-3.5 rounded-xl surface-subtle space-y-1.5">
+            <div class="font-bold text-emerald-400">Step 5 • Ongoing</div>
+            <div class="font-semibold text-white">Photo + Voice Pre-Call</div>
+            <p class="text-slate-400">Tap cow + topic + 10s mic → connects to familiar doctor in 1 tap.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: EXPECTED IMPACT -->
+    <section id="sec-impact" class="hidden space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="surface-card rounded-2xl p-5">
+          <div class="text-xs text-slate-400">Baseline Repeat Rate</div>
+          <div class="text-2xl font-bold mt-1 text-white">~5%</div>
+          <div class="text-xs text-slate-400 mt-1">Emergency-only organic callers</div>
+        </div>
+        <div class="surface-card rounded-2xl p-5 border-emerald-500/40">
+          <div class="text-xs text-emerald-400 font-semibold">Projected Repeat Rate (90d)</div>
+          <div class="text-2xl font-bold mt-1 text-emerald-400">47% – 55%</div>
+          <div class="text-xs text-slate-400 mt-1">Target 50% achieved via 3 care loops</div>
+        </div>
+        <div class="surface-card rounded-2xl p-5">
+          <div class="text-xs text-slate-400">Supply Guardrail (Vet AHT)</div>
+          <div class="text-2xl font-bold mt-1 text-white">-40% Duration</div>
+          <div class="text-xs text-slate-400 mt-1">Pre-attached Parchi &amp; voice note cuts repeat call time</div>
+        </div>
+      </div>
+
+      <div class="surface-card rounded-2xl p-5 space-y-3">
+        <h3 class="text-sm font-bold text-white">Bottom-Up Funnel Bridge (Per 100 Quarterly Subscribers)</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[#24332D] text-slate-400">
+                <th class="py-2 pr-4">Retention Driver</th>
+                <th class="py-2 pr-4">Addressable Cohort</th>
+                <th class="py-2 pr-4">Expected Conversion</th>
+                <th class="py-2">Incremental Repeaters</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#24332D] text-slate-200">
+              <tr>
+                <td class="py-2.5 pr-4 font-semibold">Baseline (Status Quo)</td>
+                <td class="py-2.5 pr-4">100 subscribers</td>
+                <td class="py-2.5 pr-4">5%</td>
+                <td class="py-2.5 font-mono font-bold">5</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-4 font-semibold">1. Pashu Parchi + Day-3 &amp; Milk Recovery Loop</td>
+                <td class="py-2.5 pr-4">~45 acute illness Call #1 users</td>
+                <td class="py-2.5 pr-4">35% – 40%</td>
+                <td class="py-2.5 font-mono font-bold text-emerald-400">+16 to +18</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-4 font-semibold">2. Animal Card + 21/60-Day Yield &amp; Heat Milestones</td>
+                <td class="py-2.5 pr-4">~78 active dairy herd owners</td>
+                <td class="py-2.5 pr-4">25% – 30%</td>
+                <td class="py-2.5 font-mono font-bold text-emerald-400">+19 to +23</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-4 font-semibold">3. Doctor Continuity + Illustrated Non-Illness Discovery</td>
+                <td class="py-2.5 pr-4">Remaining passive cohort</td>
+                <td class="py-2.5 pr-4">10% – 12%</td>
+                <td class="py-2.5 font-mono font-bold text-emerald-400">+8 to +10</td>
+              </tr>
+              <tr class="bg-[#0E1613]">
+                <td class="py-2.5 pr-4 font-bold text-white">Total Projected 90-Day Repeat Rate (Net of Overlap)</td>
+                <td class="py-2.5 pr-4">100 subscribers</td>
+                <td class="py-2.5 pr-4 font-bold text-emerald-400">~50%</td>
+                <td class="py-2.5 font-mono font-bold text-emerald-400">47 – 55 farmers</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    let currentSection = 'screens';
+    let currentScreen = 0;
+    let uiView = 'interactive';
+    let illiteracyBlur = false;
+    let activeVoiceText = '';
+    let recoveryChoice = 'better';
+    let selectedAnimal = 'ganga';
+    let selectedTopic = 'milk';
+    let recordingMic = false;
+
+    const icon = {
+      phone: (cls = 'w-5 h-5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
+      volume: (cls = 'w-4 h-4') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`,
+      back: (cls = 'w-5 h-5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>`,
+      shield: (cls = 'w-3.5 h-3.5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+      sun: (cls = 'w-4 h-4') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
+      moon: (cls = 'w-4 h-4') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`,
+      mic: (cls = 'w-6 h-6') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>`,
+      camera: (cls = 'w-6 h-6') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>`,
+      play: (cls = 'w-5 h-5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>`,
+      home: (cls = 'w-5 h-5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`,
+      doc: (cls = 'w-5 h-5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>`,
+      calendar: (cls = 'w-5 h-5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>`,
+      check: (cls = 'w-5 h-5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+      plus: (cls = 'w-5 h-5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>`,
+      share: (cls = 'w-4 h-4') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>`
+    };
+
+    const art = {
+      doctorPortrait: (size = 48) => `
+        <svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none">
+          <defs><linearGradient id="bgDoc" x1="0" y1="0" x2="64" y2="64"><stop offset="0%" stop-color="#D1FAE5"/><stop offset="100%" stop-color="#A7F3D0"/></linearGradient></defs>
+          <circle cx="32" cy="32" r="32" fill="url(#bgDoc)"/>
+          <path d="M12 64c1-14 10-20 20-20s19 6 20 20" fill="#FFFFFF"/>
+          <path d="M23 45c2 8 16 8 18 0" stroke="#0B4F3A" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="32" cy="26" r="11" fill="#F1B88B"/>
+          <path d="M21 23c1-9 21-9 22 0v-2c0-7-22-7-22 0v2Z" fill="#1F2937"/>
+          <rect x="23" y="23" width="7" height="5" rx="2" stroke="#1F2937" stroke-width="1.6"/>
+          <rect x="34" y="23" width="7" height="5" rx="2" stroke="#1F2937" stroke-width="1.6"/>
+          <line x1="30" y1="25.5" x2="34" y2="25.5" stroke="#1F2937" stroke-width="1.6"/>
+        </svg>`,
+      buffaloBadge: (size = 48) => `
+        <svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="32" fill="#E5E7EB"/>
+          <path d="M16 22C9 17 11 9 19 14M48 22c7-5 5-13-3-8" stroke="#1F2937" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M18 21c0-6 28-6 28 0l-3 22c-1 5-21 5-22 0l-3-22Z" fill="#374151"/>
+          <ellipse cx="32" cy="40" rx="9" ry="6.5" fill="#9CA3AF"/>
+          <circle cx="25" cy="27" r="2" fill="#F9FAFB"/><circle cx="39" cy="27" r="2" fill="#F9FAFB"/>
+        </svg>`,
+      cowBadge: (size = 48) => `
+        <svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="32" fill="#FEF3C7"/>
+          <path d="M19 18 14 11M45 18l5-7" stroke="#B45309" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M18 21c0-6 28-6 28 0l-3 22c-1 5-21 5-22 0l-3-22Z" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5"/>
+          <path d="M32 16c6 0 13 3 13 9-4 3-9 2-13-2v-7Z" fill="#B45309"/>
+          <ellipse cx="32" cy="40" rx="9" ry="6.5" fill="#FDE68A"/>
+          <circle cx="25" cy="27" r="2" fill="#1F2937"/><circle cx="39" cy="27" r="2" fill="#1F2937"/>
+        </svg>`,
+      milkCan: () => `
+        <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none">
+          <path d="M11 12h14l2 17H9l2-17Z" fill="#ECFDF5" stroke="#0B4F3A" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M13 12V9a5 5 0 0 1 10 0v3" stroke="#0B4F3A" stroke-width="2"/>
+          <path d="M18 24v-7m-3 3 3-3 3 3" stroke="#15803D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`,
+      heatCycle: () => `
+        <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none">
+          <circle cx="18" cy="18" r="12" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <path d="M18 24s-6-3.8-6-7.8a3.4 3.4 0 0 1 6-2.1 3.4 3.4 0 0 1 6 2.1C24 20.2 18 24 18 24Z" fill="#DC2626"/>
+        </svg>`,
+      fever: () => `
+        <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none">
+          <rect x="14" y="6" width="8" height="17" rx="4" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+          <circle cx="18" cy="25" r="5" fill="#DC2626"/>
+          <line x1="18" y1="13" x2="18" y2="23" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`,
+      fodder: () => `
+        <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none">
+          <path d="M10 26c0-9 7-16 16-16 0 9-7 16-16 16Z" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>
+          <path d="M10 26c4-4 8-8 14-14" stroke="#15803D" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>`,
+      tablet: () => `
+        <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none">
+          <rect x="5" y="10" width="22" height="12" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+          <line x1="16" y1="10" x2="16" y2="22" stroke="#1D4ED8" stroke-width="1.8"/>
+        </svg>`,
+      bottle: () => `
+        <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none">
+          <rect x="12" y="4" width="8" height="4" rx="1" fill="#0B4F3A"/>
+          <path d="M10 10h12v16a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V10Z" fill="#ECFDF5" stroke="#0B4F3A" stroke-width="2"/>
+          <rect x="13" y="15" width="6" height="6" rx="1" fill="#34D399"/>
+        </svg>`,
+      bowl: () => `
+        <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none">
+          <path d="M5 15h22a11 11 0 0 1-22 0Z" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+          <path d="M12 10c0-2 2-2 2-4m5 4c0-2 2-2 2-4" stroke="#D97706" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>`
+    };
+
+    const screensMeta = [
+      {
+        label: '1. Care Hub Home',
+        short: 'Continuity vet card + herd status avatars + 4 visual topic tiles',
+        metric: 'Zero-Text Navigation',
+        title: 'Senior-Crafted Continuity Home (Trust + Habit Anchor)',
+        problem: 'A quarterly subscriber should immediately recognize their treating doctor, their animals, and non-emergency yield actions without parsing dense menus.',
+        bullets: [
+          'Android system chrome + clean bottom navigation anchors real-app familiarity.',
+          'Doctor-to-Animal visual pairing card turns Call #2 into a 1-tap reconnect (₹0).',
+          'Illustrated 2x2 dairy topics reframe the app around milk yield, heat timing, and nutrition.'
+        ]
+      },
+      {
+        label: '2. Visual Pashu Parchi',
+        short: 'Audio summary + Sun/Moon visual dosage grid (chemist-ready)',
+        metric: 'Solves Literacy Gap',
+        title: 'Structured Medical Card + Voice Guidance',
+        problem: 'Verbal drug names vanish after Call #1. Farmers need unmistakable visual dosing tied to Sunrise/Sunset and a Hindi audio summary, while medical stores still see clean product names.',
+        bullets: [
+          'High-contrast dark botanical audio card plays the vet’s 42s Hindi instruction.',
+          'Crisp vector Tablet/Bottle/Bowl icons map doses to Sun (morning) and Moon (evening) dots.',
+          'Anchored Day-3 follow-up action embeds Call #2 directly into treatment completion.'
+        ]
+      },
+      {
+        label: '3. Day-3 Recovery Check',
+        short: '3 clinical color-coded status cards + 1-tap follow-up call',
+        metric: '+15–18% Repeat Driver',
+        title: 'Closing the Acute Treatment Loop Calmly & Clearly',
+        problem: 'Replacing verbose questionnaires with 3 high-contrast clinical status cards (Recovered / Unchanged / Urgent) drives rapid responses across app and WhatsApp.',
+        bullets: [
+          'Color-coded status badges + speaker trigger work seamlessly even with blurred text.',
+          'Even "Recovered" bridges naturally into a 2-min Post-Fever Milk Restoration consult.',
+          'Single high-contrast bottom CTA connects directly to the same doctor.'
+        ]
+      },
+      {
+        label: '4. Herd Card & Milestones',
+        short: 'Tabular dairy metrics (12 L) + upcoming yield/heat timeline',
+        metric: '+20–25% Repeat Driver',
+        title: 'Biological & Income Timeline per Animal',
+        problem: 'Farmers track litres and calving cycles, not prose. Presenting clean metric tiles and an icon-driven milestone stepper makes proactive calling intuitive.',
+        bullets: [
+          'Zero-form 15-second capture creates a permanent record for Ganga & Bhuri.',
+          'Highlights immediate milk-income opportunities (e.g., Today: Post-Fever Yield Check).',
+          'Inline phone buttons turn every milestone directly into a consultation.'
+        ]
+      },
+      {
+        label: '5. Voice & Photo Pre-Call',
+        short: 'Tap animal + symptom tile + hold mic or snap photo (no typing)',
+        metric: '-40% Vet Handle Time',
+        title: 'Zero-Keyboard Pre-Call Context Capture',
+        problem: 'Typing is a dealbreaker for low-literacy users. Mirroring WhatsApp’s voice-note and camera workflow eliminates friction while cutting repeat-call vet duration.',
+        bullets: [
+          'Two visual taps select the animal and symptom category.',
+          'Tactile Voice Memo and Camera tiles let farmers explain or show udder/fodder issues.',
+          'Visual handoff indicator confirms prior Parchi is already attached for ₹0.'
+        ]
+      }
+    ];
+
+    function bCls() {
+      return illiteracyBlur ? 'blur-[2.5px] select-none opacity-55 transition' : 'transition';
+    }
+
+    function speak(msg) {
+      activeVoiceText = msg;
+      render();
+      setTimeout(() => {
+        if (activeVoiceText === msg) { activeVoiceText = ''; render(); }
+      }, 3400);
+    }
+
+    function voiceBtn(msg, dark = false) {
+      const safe = msg.replace(/'/g, "\\'");
+      return `<button onclick="event.stopPropagation(); speak('${safe}')" class="pressable inline-flex items-center justify-center w-8 h-8 rounded-full ${dark ? 'bg-white/15 text-white border border-white/25' : 'bg-[#ECFDF5] text-[#0B4F3A] border border-[#A7F3D0]'} shrink-0" title="Listen">${icon.volume('w-4 h-4')}</button>`;
+    }
+
+    function statusBar() {
+      return `
+        <div class="bg-[#0B4F3A] text-white/90 px-5 pt-2.5 pb-1 flex items-center justify-between text-[11px] font-semibold">
+          <span>9:41</span>
+          <div class="w-16 h-3.5 bg-black/30 rounded-full"></div>
+          <div class="flex items-center gap-1.5">
+            <span>4G</span>
+            <span class="inline-block w-4 h-2.5 border border-white/80 rounded-[3px] p-[1px]"><span class="block w-2.5 h-full bg-white rounded-[1px]"></span></span>
+          </div>
+        </div>`;
+    }
+
+    function bottomNav(activeIdx) {
+      const items = [
+        { idx: 0, label: 'Home', ic: icon.home('w-5 h-5') },
+        { idx: 3, label: 'Herd', ic: art.cowBadge(20) },
+        { idx: 1, label: 'Parchi', ic: icon.doc('w-5 h-5') },
+        { idx: 4, label: 'Call', ic: icon.phone('w-5 h-5') }
+      ];
+      return `
+        <div class="bg-white border-t border-[#E5E7EB] px-3 py-2 grid grid-cols-4 gap-1">
+          ${items.map(it => {
+            const active = it.idx === activeIdx;
+            return `
+              <button onclick="goTo(${it.idx})" class="pressable flex flex-col items-center gap-0.5 py-1 rounded-xl ${active ? 'text-[#0B4F3A] bg-[#ECFDF5]' : 'text-[#6B7280]'}">
+                ${it.ic}
+                <span class="text-[11px] font-semibold ${bCls()}">${it.label}</span>
+              </button>`;
+          }).join('')}
+        </div>
+        <div class="bg-white pb-2 flex justify-center"><div class="w-24 h-1 rounded-full bg-[#D1D5DB]"></div></div>`;
+    }
+
+    function voiceBanner() {
+      if (!activeVoiceText) return '';
+      return `
+        <div class="mx-4 mt-2.5 px-3 py-2 rounded-xl bg-[#111827] text-white text-xs flex items-center gap-2.5 shadow-md">
+          <span class="w-6 h-6 rounded-full bg-[#15803D] flex items-center justify-center shrink-0">${icon.volume('w-3.5 h-3.5')}</span>
+          <span class="leading-snug font-medium">"${activeVoiceText}"</span>
+        </div>`;
+    }
+
+    function renderPhoneHTML(idx) {
+      const b = bCls();
+
+      if (idx === 0) {
+        return `
+          <div class="device-shell">
+            ${statusBar()}
+            <div class="bg-[#0B4F3A] text-white px-4 pt-2 pb-4 flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center font-bold text-sm">AB</div>
+                <div>
+                  <div class="text-sm font-bold leading-tight ${b}">Animall Bhai</div>
+                  <div class="text-xs text-emerald-200 flex items-center gap-1">${icon.shield('w-3 h-3')} <span class="${b}">Plan • 82d</span></div>
+                </div>
+              </div>
+              ${voiceBtn('Aapka plan chalu hai. Dr. Sharma se Ganga ke baare mein free baat karein.', true)}
+            </div>
+            ${voiceBanner()}
+            <div class="p-4 space-y-3.5 flex-1">
+              <div class="bg-white border border-[#E5E7EB] rounded-2xl p-3.5 shadow-[0_2px_10px_rgba(15,23,42,0.04)] space-y-3">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <div class="relative">
+                      ${art.doctorPortrait(46)}
+                      <span class="live-dot absolute bottom-0 right-0 w-3 h-3 rounded-full bg-[#16A34A] border-2 border-white"></span>
+                    </div>
+                    <div class="text-[#9CA3AF] font-bold text-xs">↔</div>
+                    ${art.buffaloBadge(44)}
+                  </div>
+                  <span class="px-2 py-0.5 rounded-md bg-[#ECFDF5] border border-[#A7F3D0] text-[#0B4F3A] text-xs font-bold">₹0</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div>
+                    <div class="text-sm font-bold text-[#111827] ${b}">Dr. Rajesh Sharma</div>
+                    <div class="text-xs text-[#6B7280] ${b}">Ganga • Day 3 check due</div>
+                  </div>
+                  ${voiceBtn('Dr. Sharma se dubara free baat karein.')}
+                </div>
+                <button onclick="goTo(2)" class="pressable w-full py-2.5 rounded-xl bg-[#15803D] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-sm">
+                  ${icon.phone('w-4 h-4')}
+                  <span class="${b}">Call Doctor Now</span>
+                </button>
+              </div>
+              <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold uppercase tracking-wider text-[#6B7280] ${b}">My Herd (2)</span>
+                  ${voiceBtn('Ganga par peela nishan hai, aaj check karein.')}
+                </div>
+                <div class="grid grid-cols-3 gap-2.5">
+                  <button onclick="goTo(3)" class="pressable bg-white border-2 border-[#E07A16] rounded-2xl p-2.5 flex flex-col items-center gap-1 relative">
+                    <span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-[#E07A16]"></span>
+                    ${art.buffaloBadge(42)}
+                    <span class="text-xs font-bold ${b}">Ganga</span>
+                  </button>
+                  <button onclick="goTo(3)" class="pressable bg-white border border-[#E5E7EB] rounded-2xl p-2.5 flex flex-col items-center gap-1">
+                    ${art.cowBadge(42)}
+                    <span class="text-xs font-bold ${b}">Bhuri</span>
+                  </button>
+                  <button onclick="goTo(4)" class="pressable bg-white border border-dashed border-[#D1D5DB] rounded-2xl p-2.5 flex flex-col items-center justify-center gap-1 text-[#6B7280]">
+                    <div class="w-10 h-10 rounded-full bg-[#F3F4F6] flex items-center justify-center">${icon.plus('w-5 h-5')}</div>
+                    <span class="text-xs font-semibold ${b}">Add</span>
+                  </button>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button onclick="goTo(4)" class="pressable bg-white border border-[#E5E7EB] rounded-2xl p-3 flex items-center gap-2.5 text-left">
+                  ${art.milkCan()}
+                  <span class="text-xs font-bold text-[#111827] ${b}">Milk &amp; Fat</span>
+                </button>
+                <button onclick="goTo(4)" class="pressable bg-white border border-[#E5E7EB] rounded-2xl p-3 flex items-center gap-2.5 text-left">
+                  ${art.heatCycle()}
+                  <span class="text-xs font-bold text-[#111827] ${b}">Heat / AI</span>
+                </button>
+                <button onclick="goTo(4)" class="pressable bg-white border border-[#E5E7EB] rounded-2xl p-3 flex items-center gap-2.5 text-left">
+                  ${art.fever()}
+                  <span class="text-xs font-bold text-[#111827] ${b}">Fever / Care</span>
+                </button>
+                <button onclick="goTo(4)" class="pressable bg-white border border-[#E5E7EB] rounded-2xl p-3 flex items-center gap-2.5 text-left">
+                  ${art.fodder()}
+                  <span class="text-xs font-bold text-[#111827] ${b}">Feed Mix</span>
+                </button>
+              </div>
+            </div>
+            ${bottomNav(0)}
+          </div>`;
+      }
+
+      if (idx === 1) {
+        return `
+          <div class="device-shell">
+            ${statusBar()}
+            <div class="bg-[#0B4F3A] text-white px-4 py-3 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <button onclick="goTo(0)" class="p-1 rounded-lg bg-white/10">${icon.back('w-5 h-5')}</button>
+                ${art.buffaloBadge(32)}
+                <div>
+                  <div class="text-sm font-bold leading-tight ${b}">Ganga • Parchi</div>
+                  <div class="text-xs text-emerald-200 ${b}">Dr. Sharma • Day 0</div>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded-md bg-white/15 text-xs font-semibold">3 Rx</span>
+            </div>
+            ${voiceBanner()}
+            <div class="p-4 space-y-3 flex-1">
+              <button onclick="speak('Teen din subah-shaam ek goli dein aur garm paani pilayein. Parso check karein.')" class="pressable w-full bg-[#0B4F3A] text-white rounded-2xl p-3 flex items-center gap-3 shadow-sm">
+                <div class="w-10 h-10 rounded-full bg-white text-[#0B4F3A] flex items-center justify-center shrink-0">${icon.play('w-4 h-4')}</div>
+                <div class="flex-1 text-left space-y-1">
+                  <div class="flex items-end gap-1 h-4">
+                    ${[40,85,60,95,70,90,45,80,65,90,50,75,55,85].map(h => `<span class="w-1 rounded-full bg-emerald-300" style="height:${h}%"></span>`).join('')}
+                  </div>
+                  <div class="text-xs text-emerald-100 font-medium ${b}">Doctor Audio Summary • 0:42</div>
+                </div>
+              </button>
+              <div class="space-y-2">
+                <div class="bg-white border border-[#E5E7EB] rounded-2xl p-3 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] flex items-center justify-center shrink-0">${art.tablet()}</div>
+                    <div class="space-y-1">
+                      <div class="flex items-center gap-1.5">
+                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#FFFBEB] border border-[#FDE68A] text-[#92400E] text-xs font-bold">${icon.sun('w-3.5 h-3.5')} 1</span>
+                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#EEF2FF] border border-[#C7D2FE] text-[#3730A3] text-xs font-bold">${icon.moon('w-3.5 h-3.5')} 1</span>
+                        <span class="px-1.5 py-0.5 rounded-md bg-[#F3F4F6] text-[#374151] text-xs font-bold">3d</span>
+                      </div>
+                      <div class="text-[11px] text-[#6B7280] ${b}">Chemist: Bolus Paravet</div>
+                    </div>
+                  </div>
+                  ${voiceBtn('Goli: subah ek, shaam ek, teen din.')}
+                </div>
+                <div class="bg-white border border-[#E5E7EB] rounded-2xl p-3 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] flex items-center justify-center shrink-0">${art.bottle()}</div>
+                    <div class="space-y-1">
+                      <div class="flex items-center gap-1.5">
+                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#FFFBEB] border border-[#FDE68A] text-[#92400E] text-xs font-bold">${icon.sun('w-3.5 h-3.5')} 50ml</span>
+                        <span class="px-2 py-0.5 rounded-md bg-[#F3F4F6] text-[#9CA3AF] text-xs font-bold">—</span>
+                      </div>
+                      <div class="text-[11px] text-[#6B7280] ${b}">Chemist: Liver Tonic</div>
+                    </div>
+                  </div>
+                  ${voiceBtn('Shishi: subah pachaas ml chara ke saath.')}
+                </div>
+                <div class="bg-[#FFFBEB] border border-[#FDE68A] rounded-2xl p-3 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-white border border-[#FDE68A] flex items-center justify-center shrink-0">${art.bowl()}</div>
+                    <div class="space-y-1">
+                      <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white text-[#92400E] text-xs font-bold">${icon.moon('w-3.5 h-3.5')} Warm Mix</div>
+                      <div class="text-[11px] text-[#92400E] ${b}">Home: Ajwain + Jaggery</div>
+                    </div>
+                  </div>
+                  ${voiceBtn('Shaam ko garm paani mein ajwain aur gud dein.')}
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <button onclick="speak('Parchi WhatsApp par bhej di gayi hai.')" class="pressable py-2.5 rounded-xl bg-white border border-[#D1D5DB] text-[#111827] font-semibold text-xs flex items-center justify-center gap-1.5">
+                  ${icon.share('w-4 h-4')} <span class="${b}">Share Card</span>
+                </button>
+                <button onclick="goTo(2)" class="pressable py-2.5 rounded-xl bg-[#E07A16] text-white font-semibold text-xs flex items-center justify-center gap-1.5">
+                  ${icon.calendar('w-4 h-4')} <span class="${b}">Day 3 Check →</span>
+                </button>
+              </div>
+            </div>
+            ${bottomNav(1)}
+          </div>`;
+      }
+
+      if (idx === 2) {
+        const states = {
+          better: { badge: 'Recovered', sub: 'Restore 12 L Milk Yield', color: 'bg-[#ECFDF5] text-[#0B4F3A] border-[#A7F3D0]' },
+          same: { badge: 'Needs Review', sub: 'Adjust Dosage with Vet', color: 'bg-[#FFFBEB] text-[#92400E] border-[#FDE68A]' },
+          worse: { badge: 'Priority Care', sub: 'Urgent Same-Doctor Call', color: 'bg-[#FEF2F2] text-[#991B1B] border-[#FECACA]' }
+        }[recoveryChoice];
+        return `
+          <div class="device-shell">
+            ${statusBar()}
+            <div class="bg-[#0B4F3A] text-white px-4 py-3 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <button onclick="goTo(1)" class="p-1 rounded-lg bg-white/10">${icon.back('w-5 h-5')}</button>
+                <span class="text-sm font-bold ${b}">Day 3 Check-In</span>
+              </div>
+              ${voiceBtn('Dr. Sharma pooch rahe hain: Ganga ab kaisi hai?', true)}
+            </div>
+            ${voiceBanner()}
+            <div class="p-4 space-y-3.5 flex-1">
+              <div class="bg-white border border-[#E5E7EB] rounded-2xl p-3.5 flex items-center gap-3">
+                <div class="flex -space-x-2 shrink-0">${art.doctorPortrait(44)}${art.buffaloBadge(44)}</div>
+                <div>
+                  <div class="text-sm font-bold text-[#111827] ${b}">How is Ganga today?</div>
+                  <div class="text-xs text-[#6B7280] ${b}">Tap one status below</div>
+                </div>
+              </div>
+              <div class="space-y-2">
+                <button onclick="setRecovery('better'); speak('Badhai! Ab dudh 12 litre par laane ke liye baat karein.')" class="pressable w-full p-3 rounded-2xl border-2 flex items-center justify-between ${recoveryChoice === 'better' ? 'border-[#15803D] bg-[#ECFDF5]' : 'border-[#E5E7EB] bg-white'}">
+                  <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-[#15803D] text-white flex items-center justify-center">${icon.check('w-5 h-5')}</span>
+                    <div class="text-left">
+                      <div class="text-sm font-bold text-[#111827] ${b}">Better Now</div>
+                      <div class="text-xs text-[#6B7280] ${b}">Fever down, eating fodder</div>
+                    </div>
+                  </div>
+                  <span class="w-3.5 h-3.5 rounded-full ${recoveryChoice === 'better' ? 'bg-[#15803D]' : 'border-2 border-[#D1D5DB]'}"></span>
+                </button>
+                <button onclick="setRecovery('same'); speak('Chinta na karein, dawai badalne ke liye free call karein.')" class="pressable w-full p-3 rounded-2xl border-2 flex items-center justify-between ${recoveryChoice === 'same' ? 'border-[#E07A16] bg-[#FFFBEB]' : 'border-[#E5E7EB] bg-white'}">
+                  <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-[#E07A16] text-white flex items-center justify-center font-bold text-base">~</span>
+                    <div class="text-left">
+                      <div class="text-sm font-bold text-[#111827] ${b}">Same / Weak</div>
+                      <div class="text-xs text-[#6B7280] ${b}">Milk yield still low</div>
+                    </div>
+                  </div>
+                  <span class="w-3.5 h-3.5 rounded-full ${recoveryChoice === 'same' ? 'bg-[#E07A16]' : 'border-2 border-[#D1D5DB]'}"></span>
+                </button>
+                <button onclick="setRecovery('worse'); speak('Priority call: Dr. Sharma ko purani parchi dikh rahi hai.')" class="pressable w-full p-3 rounded-2xl border-2 flex items-center justify-between ${recoveryChoice === 'worse' ? 'border-[#DC2626] bg-[#FEF2F2]' : 'border-[#E5E7EB] bg-white'}">
+                  <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-[#DC2626] text-white flex items-center justify-center font-bold text-base">!</span>
+                    <div class="text-left">
+                      <div class="text-sm font-bold text-[#111827] ${b}">Worse / Urgent</div>
+                      <div class="text-xs text-[#6B7280] ${b}">Priority doctor review</div>
+                    </div>
+                  </div>
+                  <span class="w-3.5 h-3.5 rounded-full ${recoveryChoice === 'worse' ? 'bg-[#DC2626]' : 'border-2 border-[#D1D5DB]'}"></span>
+                </button>
+              </div>
+              <div class="bg-[#111827] text-white rounded-2xl p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="px-2 py-0.5 rounded-md border text-xs font-bold ${states.color}">${states.badge}</span>
+                  <span class="text-xs text-gray-300 ${b}">${states.sub}</span>
+                </div>
+                <button onclick="goTo(4)" class="pressable w-full py-2.5 rounded-xl bg-[#16A34A] text-white font-semibold text-sm flex items-center justify-center gap-2">
+                  ${icon.phone('w-4 h-4')}
+                  <span class="${b}">Free Call • Dr. Sharma (₹0)</span>
+                </button>
+              </div>
+            </div>
+            ${bottomNav(2)}
+          </div>`;
+      }
+
+      if (idx === 3) {
+        return `
+          <div class="device-shell">
+            ${statusBar()}
+            <div class="bg-[#0B4F3A] text-white px-4 py-3 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <button onclick="goTo(0)" class="p-1 rounded-lg bg-white/10">${icon.back('w-5 h-5')}</button>
+                <span class="text-sm font-bold ${b}">Ganga • Profile</span>
+              </div>
+              ${voiceBtn('Ganga roz 12 litre dudh deti hai. Aaj dudh wapsi check zaroori hai.', true)}
+            </div>
+            ${voiceBanner()}
+            <div class="p-4 space-y-3.5 flex-1">
+              <div class="bg-white border border-[#E5E7EB] rounded-2xl p-3.5 flex items-center gap-3.5">
+                ${art.buffaloBadge(56)}
+                <div class="grid grid-cols-3 gap-2 flex-1 text-center">
+                  <div class="bg-[#ECFDF5] rounded-xl py-2 px-1">
+                    <div class="text-sm font-bold text-[#0B4F3A]">12 L</div>
+                    <div class="text-[11px] text-[#065F46] ${b}">Daily</div>
+                  </div>
+                  <div class="bg-[#F3F4F6] rounded-xl py-2 px-1">
+                    <div class="text-sm font-bold text-[#111827]">2nd</div>
+                    <div class="text-[11px] text-[#4B5563] ${b}">Lactation</div>
+                  </div>
+                  <div class="bg-[#FFFBEB] rounded-xl py-2 px-1">
+                    <div class="text-sm font-bold text-[#92400E]">3d</div>
+                    <div class="text-[11px] text-[#92400E] ${b}">Last Call</div>
+                  </div>
+                </div>
+              </div>
+              <div class="space-y-2">
+                <div class="text-xs font-bold uppercase tracking-wider text-[#6B7280] ${b}">Care Milestones</div>
+                <div class="bg-[#FFFBEB] border-2 border-[#E07A16] rounded-2xl p-3 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5">
+                    ${art.milkCan()}
+                    <div>
+                      <div class="text-xs font-bold text-[#111827] ${b}">Today • Milk Recovery</div>
+                      <div class="text-[11px] text-[#92400E] ${b}">Restore 12 L/day yield</div>
+                    </div>
+                  </div>
+                  <button onclick="goTo(4)" class="pressable w-9 h-9 rounded-xl bg-[#15803D] text-white flex items-center justify-center shrink-0">${icon.phone('w-4 h-4')}</button>
+                </div>
+                <div class="bg-white border border-[#E5E7EB] rounded-2xl p-3 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5">
+                    ${art.heatCycle()}
+                    <div>
+                      <div class="text-xs font-bold text-[#111827] ${b}">In 12d • Heat Window</div>
+                      <div class="text-[11px] text-[#6B7280] ${b}">21-day breeding check</div>
+                    </div>
+                  </div>
+                  ${voiceBtn('12 din baad garmi ka samay aayega.')}
+                </div>
+                <div class="bg-white border border-[#E5E7EB] rounded-2xl p-3 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5">
+                    ${art.fodder()}
+                    <div>
+                      <div class="text-xs font-bold text-[#111827] ${b}">In 25d • Fat% Ration</div>
+                      <div class="text-[11px] text-[#6B7280] ${b}">Mineral mix check</div>
+                    </div>
+                  </div>
+                  ${voiceBtn('25 din baad fat badhane ke liye chara check karein.')}
+                </div>
+              </div>
+              <button onclick="goTo(1)" class="pressable w-full py-2.5 rounded-xl bg-white border border-[#D1D5DB] text-xs font-semibold text-[#111827] flex items-center justify-center gap-2">
+                ${icon.doc('w-4 h-4')} <span class="${b}">View Past Parchi</span>
+              </button>
+            </div>
+            ${bottomNav(3)}
+          </div>`;
+      }
+
+      return `
+        <div class="device-shell">
+          ${statusBar()}
+          <div class="bg-[#0B4F3A] text-white px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <button onclick="goTo(0)" class="p-1 rounded-lg bg-white/10">${icon.back('w-5 h-5')}</button>
+              <span class="text-sm font-bold ${b}">Quick Pre-Call</span>
+            </div>
+            ${voiceBtn('Pashu chunein, phir bolkar ya photo bhejkar call karein.', true)}
+          </div>
+          ${voiceBanner()}
+          <div class="p-4 space-y-3 flex-1">
+            <div class="grid grid-cols-2 gap-2.5">
+              <button onclick="setAnimal('ganga')" class="pressable rounded-2xl p-2.5 flex items-center gap-2.5 border-2 ${selectedAnimal === 'ganga' ? 'border-[#15803D] bg-[#ECFDF5]' : 'border-[#E5E7EB] bg-white'}">
+                ${art.buffaloBadge(38)}
+                <div class="text-left">
+                  <div class="text-xs font-bold ${b}">Ganga</div>
+                  <div class="text-[11px] text-[#6B7280]">12 L</div>
+                </div>
+              </button>
+              <button onclick="setAnimal('bhuri')" class="pressable rounded-2xl p-2.5 flex items-center gap-2.5 border-2 ${selectedAnimal === 'bhuri' ? 'border-[#15803D] bg-[#ECFDF5]' : 'border-[#E5E7EB] bg-white'}">
+                ${art.cowBadge(38)}
+                <div class="text-left">
+                  <div class="text-xs font-bold ${b}">Bhuri</div>
+                  <div class="text-[11px] text-[#6B7280]">7 Mo</div>
+                </div>
+              </button>
+            </div>
+            <div class="grid grid-cols-4 gap-2">
+              ${[
+                { id: 'milk', label: 'Milk', svg: art.milkCan() },
+                { id: 'heat', label: 'Heat', svg: art.heatCycle() },
+                { id: 'sick', label: 'Fever', svg: art.fever() },
+                { id: 'feed', label: 'Feed', svg: art.fodder() }
+              ].map(tp => `
+                <button onclick="setTopic('${tp.id}')" class="pressable rounded-2xl py-2.5 px-1 flex flex-col items-center gap-1 border-2 ${selectedTopic === tp.id ? 'border-[#15803D] bg-[#ECFDF5]' : 'border-[#E5E7EB] bg-white'}">
+                  ${tp.svg}
+                  <span class="text-[11px] font-bold ${b}">${tp.label}</span>
+                </button>`).join('')}
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button onclick="toggleMic()" class="pressable rounded-2xl p-3 flex flex-col items-center gap-1.5 border ${recordingMic ? 'border-[#DC2626] bg-[#FEF2F2]' : 'border-[#E5E7EB] bg-white'}">
+                <span class="w-11 h-11 rounded-full ${recordingMic ? 'bg-[#DC2626] text-white' : 'bg-[#ECFDF5] text-[#0B4F3A]'} flex items-center justify-center">${icon.mic('w-5 h-5')}</span>
+                <span class="text-xs font-bold ${b}">${recordingMic ? 'Listening...' : 'Voice Note'}</span>
+              </button>
+              <button onclick="speak('Photo lene ke liye camera khula hai.')" class="pressable rounded-2xl p-3 flex flex-col items-center gap-1.5 border border-[#E5E7EB] bg-white">
+                <span class="w-11 h-11 rounded-full bg-[#FFFBEB] text-[#B45309] flex items-center justify-center">${icon.camera('w-5 h-5')}</span>
+                <span class="text-xs font-bold ${b}">Add Photo</span>
+              </button>
+            </div>
+            <div class="bg-[#ECFDF5] border border-[#A7F3D0] rounded-xl px-3 py-2 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                ${selectedAnimal === 'ganga' ? art.buffaloBadge(26) : art.cowBadge(26)}
+                <span class="text-xs font-bold text-[#0B4F3A]">→</span>
+                ${art.doctorPortrait(26)}
+                <span class="text-xs font-semibold text-[#065F46] ${b}">History attached</span>
+              </div>
+              <span class="text-xs font-bold text-[#0B4F3A]">₹0</span>
+            </div>
+            <button onclick="goTo(1)" class="pressable w-full py-3 rounded-2xl bg-[#15803D] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm">
+              ${icon.phone('w-4 h-4')}
+              <span class="${b}">Connect Free Call</span>
+            </button>
+          </div>
+          ${bottomNav(4)}
+        </div>`;
+    }
+
+    function render() {
+      ['screens', 'figma', 'problem', 'solution', 'flow', 'impact'].forEach(id => {
+        document.getElementById('sec-' + id).classList.toggle('hidden', currentSection !== id);
+        const tab = document.getElementById('tab-' + id);
+        tab.className = currentSection === id
+          ? 'px-3.5 py-2 rounded-xl font-semibold whitespace-nowrap bg-emerald-600 text-white'
+          : 'px-3.5 py-2 rounded-xl font-semibold whitespace-nowrap text-slate-300 bg-[#0E1613] border border-[#24332D] hover:border-slate-500';
+      });
+
+      document.getElementById('btn-sub-interactive').className = uiView === 'interactive'
+        ? 'px-2.5 py-1 rounded-lg font-semibold bg-emerald-600 text-white'
+        : 'px-2.5 py-1 rounded-lg font-semibold text-slate-400';
+      document.getElementById('btn-sub-gallery').className = uiView === 'gallery'
+        ? 'px-2.5 py-1 rounded-lg font-semibold bg-emerald-600 text-white'
+        : 'px-2.5 py-1 rounded-lg font-semibold text-slate-400';
+
+      document.getElementById('blur-label').textContent = illiteracyBlur ? 'ON' : 'OFF';
+      document.getElementById('btn-blur-test').className = illiteracyBlur
+        ? 'px-3 py-2 rounded-xl border border-amber-500 bg-amber-500/15 text-amber-400 text-xs font-semibold'
+        : 'px-3 py-2 rounded-xl border border-[#24332D] bg-[#0E1613] text-xs font-semibold text-slate-200';
+
+      document.getElementById('interactive-view').classList.toggle('hidden', uiView !== 'interactive');
+      document.getElementById('gallery-view').classList.toggle('hidden', uiView !== 'gallery');
+
+      document.getElementById('step-list').innerHTML = screensMeta.map((s, i) => `
+        <button onclick="goTo(${i})" class="w-full text-left p-2.5 rounded-xl border transition ${i === currentScreen ? 'border-emerald-500 bg-emerald-500/10' : 'border-[#24332D] bg-[#0E1613]'}">
+          <div class="text-xs font-bold text-white">${s.label}</div>
+          <div class="text-xs text-slate-400 mt-0.5">${s.short}</div>
+        </button>`).join('');
+
+      const m = screensMeta[currentScreen];
+      document.getElementById('step-counter').textContent = `${currentScreen + 1} / ${screensMeta.length}`;
+      document.getElementById('metric-badge').textContent = m.metric;
+      document.getElementById('rationale-title').textContent = m.title;
+      document.getElementById('rationale-problem').textContent = m.problem;
+      document.getElementById('rationale-bullets').innerHTML = m.bullets.map(x => `<li>${x}</li>`).join('');
+
+      document.getElementById('interactive-phone-mount').innerHTML = renderPhoneHTML(currentScreen);
+
+      if (uiView === 'gallery') {
+        document.getElementById('gallery-grid').innerHTML = screensMeta.map((s, i) => `
+          <div class="surface-card rounded-2xl p-4 flex flex-col items-center space-y-3 w-full">
+            <div class="w-full flex items-center justify-between">
+              <span class="text-xs font-bold text-white">${s.label}</span>
+              <span class="text-xs text-emerald-400 font-medium">${s.metric}</span>
+            </div>
+            ${renderPhoneHTML(i)}
+          </div>`).join('');
+      }
+    }
+
+    function setSection(s) { currentSection = s; render(); }
+    function setUiView(v) { currentSection = 'screens'; uiView = v; render(); }
+    function goTo(i) { currentScreen = i; uiView = 'interactive'; activeVoiceText = ''; render(); }
+    function nextScreen() { currentScreen = (currentScreen + 1) % screensMeta.length; activeVoiceText = ''; render(); }
+    function prevScreen() { currentScreen = (currentScreen - 1 + screensMeta.length) % screensMeta.length; activeVoiceText = ''; render(); }
+    function toggleBlurTest() { illiteracyBlur = !illiteracyBlur; render(); }
+    function setRecovery(c) { recoveryChoice = c; render(); }
+    function setAnimal(a) { selectedAnimal = a; render(); }
+    function setTopic(tp) { selectedTopic = tp; render(); }
+    function toggleMic() {
+      recordingMic = !recordingMic;
+      activeVoiceText = recordingMic ? 'Recording voice note...' : 'Voice note attached to Dr. Sharma!';
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
