@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Animall Bhai — Product Case Study & Visual-First Mobile Prototype",
   description:
-    "Senior Product Designer assignment for Animall Bhai: increasing repeat consultations among quarterly subscribers from 5% to 50% through a visual-first, voice-assisted care loop.",
+    "Product Designer assignment for Animall Bhai: increasing repeat consultations among quarterly subscribers from 5% to 50% through a visual-first, voice-assisted care loop.",
 };
 
 export default function RootLayout({

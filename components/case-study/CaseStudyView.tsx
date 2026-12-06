@@ -52,7 +52,7 @@ export function CaseStudyView() {
               </span>
             </Link>
             <span className="hidden sm:inline-block rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-600">
-              Senior Product Designer Assignment
+              Product Designer Assignment
             </span>
           </div>
 
