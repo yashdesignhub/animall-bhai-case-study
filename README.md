@@ -1,4 +1,4 @@
-# Animall Bhai — Senior Product Design Assignment
+# Animall Bhai — Product Design Assignment
 
 **Challenge:** Increase repeat expert consultations among paid quarterly plan subscribers from **~5% to 50%**.
 
